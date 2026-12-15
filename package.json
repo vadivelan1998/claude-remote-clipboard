@@ -1,0 +1,126 @@
+{
+  "name": "claude-remote-clipboard",
+  "displayName": "Claude Remote Clipboard",
+  "description": "Paste screenshots and dictated text into Claude Code or Codex CLI in a VS Code Remote SSH terminal.",
+  "version": "0.1.2",
+  "publisher": "local-build",
+  "private": true,
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "configurationDefaults": {
+      "terminal.integrated.commandsToSkipShell": [
+        "claudeRemoteClipboard.paste",
+        "claudeRemoteClipboard.pasteImage"
+      ]
+    },
+    "configuration": {
+      "title": "Claude Clipboard",
+      "properties": {
+        "claudeRemoteClipboard.routeStandardPaste": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "Use the desktop clipboard when Ctrl+V, Ctrl+Alt+V, or macOS Command+V is pressed in a focused VS Code Remote SSH terminal."
+        }
+      }
+    },
+    "taskDefinitions": [
+      {
+        "type": "claude-remote-clipboard",
+        "required": [
+          "requestId"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "claudeRemoteClipboard.paste",
+        "title": "Paste from Desktop Clipboard into Remote Terminal",
+        "category": "Claude Clipboard"
+      },
+      {
+        "command": "claudeRemoteClipboard.pasteImage",
+        "title": "Paste Screenshot into Remote Terminal",
+        "category": "Claude Clipboard"
+      },
+      {
+        "command": "claudeRemoteClipboard.pasteText",
+        "title": "Paste Text into Terminal",
+        "category": "Claude Clipboard"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "claudeRemoteClipboard.paste",
+        "key": "ctrl+v",
+        "when": "terminalFocus && remoteName == ssh-remote && config.claudeRemoteClipboard.routeStandardPaste"
+      },
+      {
+        "command": "claudeRemoteClipboard.paste",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+v",
+        "when": "terminalFocus && remoteName == ssh-remote && config.claudeRemoteClipboard.routeStandardPaste"
+      },
+      {
+        "command": "claudeRemoteClipboard.pasteImage",
+        "key": "ctrl+shift+alt+v",
+        "mac": "cmd+shift+alt+v",
+        "when": "terminalFocus && remoteName == ssh-remote"
+      }
+    ],
+    "menus": {
+      "terminal/context": [
+        {
+          "command": "claudeRemoteClipboard.pasteImage",
+          "when": "remoteName == ssh-remote",
+          "group": "2__copy_paste"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "test": "npm run compile && node --test",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.95.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "minimatch": "11.0.13"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vadivelan1998/claude-remote-clipboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vadivelan1998/claude-remote-clipboard/issues"
+  }
+}
